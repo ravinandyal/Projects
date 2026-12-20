@@ -6,96 +6,146 @@
     
  <style>
 
-*{
-  background:linear-gradient(to right,#36dadc,#5b86e5)
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  }
+
+body {
+min-height: 100vh;
+display: flex;
+justify-content: center;
+align-items: center;
+font-family: Arial, sans-serif;
+background: linear-gradient(135deg, #36dadc, #5b86e5);
 }
 
- #app-container {
-  width:700px;
-  height:850px;
-  margin-left:13%;
-  margin-top:30%;
-  background:white;
-  border-radius:8px;
- }
- 
- #app-container h2{
-   font-size:70px;
-   margin-left:15%;
-   background:white; 
-   width:490px;
-   border:px solid;
-   padding:15px;
-
+#app-container {
+width: 450px;
+min-height: 600px;
+padding: 30px;
+background: white;
+border-radius: 25px;
+box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
 }
- 
- #app-container input {
-    font-size:35px;
-    margin-left:8%;
-    margin-top:-4%;
-    width:550px;
-    height:70px;
-    padding:13px;
-    background:white;
-    outline:none;
-    border-radius:7px;
-    border:5px solid #84fbc4;
-     
- }
 
- #app-container button {
-     margin-top:5%;
-     margin-left:28%;
-     width:300px;
-     height:100px; 
-     font-size:35px;
-     background:#f69697 ;
-     color:white;
-     border-radius:7px;
-     border:5px solid #f69697;
-     
-     }
- 
- #app-container div {
-    margin-top:5%;
-    margin-left:25%; 
-    font-size:35px;
-    background:white; 
- }
+#app-container h2 {
+font-size: 38px;
+text-align: center;
+color: #333;
+background: white;
+margin-bottom: 35px;
+}
+
+#app-container input {
+width: 100%;
+height: 60px;
+padding: 15px;
+font-size: 18px;
+background: #f5f8ff;
+border: 2px solid #84fbc4;
+border-radius: 12px;
+outline: none;
+}
+
+#app-container input:focus {
+border-color: #5b86e5;
+box-shadow: 0 0 8px rgba(91, 134, 229, 0.3);
+}
+
+#app-container button {
+display: block;
+width: 100%;
+height: 60px;
+margin-top: 20px;
+font-size: 20px;
+font-weight: bold;
+color: white;
+background: linear-gradient(to right, #36dadc, #5b86e5);
+border: none;
+border-radius: 12px;
+cursor: pointer;
+transition: 0.3s;
+}
+
+#app-container button:hover {
+transform: translateY(-3px);
+box-shadow: 0 8px 15px rgba(91, 134, 229, 0.3);
+}
 
 #app-container .symbol {
-    font-size:100px;
-    margin-left:36%;
-    background:white;
+display: flex;
+justify-content: center;
+align-items: center;
+margin-top: 45px;
+background: white;
 }
 
-#app-container #wether {
-   margin-left:0%;
-   font-size:55px;
-   text-align:center;
-   background:white;
-   width:695px;
-}
-
-#app-container #loc {
-   margin-left:0%;
-   font-size:55px;
-   text-align:center;
-   background:white;
-   width:695px;
-}
-#app-container #c {
-  background:white;
-  font-size:45px;
-  margin-left:-4%;
+#app-container #name {
+font-size: 85px;
+font-weight: bold;
+color: #333;
 }
 
 #app-container #zero {
-  background:white;
-  font-size:px;
-  margin-left:-5%;
-  
+font-size: 50px;
+color: #333;
 }
+
+#app-container #c {
+font-size: 40px;
+color: #333;
+}
+
+#app-container #wether {
+margin-top: 20px;
+font-size: 30px;
+text-align: center;
+color: #5b86e5;
+background: white;
+text-transform: capitalize;
+}
+
+#app-container #loc {
+margin-top: 15px;
+font-size: 25px;
+text-align: center;
+color: #777;
+background: white;
+}
+
+#app-container div {
+background: white;
+}
+
+/* Mobile Responsive */
+
+@media (max-width: 500px) {
+#app-container {
+    width: 90%;
+    min-height: 550px;
+    padding: 25px 20px;
+}
+
+#app-container h2 {
+    font-size: 30px;
+}
+
+#app-container #name {
+    font-size: 65px;
+}
+
+#app-container #wether {
+    font-size: 25px;
+}
+
+#app-container #loc {
+    font-size: 22px;
+}
+
+}
+     
 
 
  </style>
@@ -141,7 +191,7 @@ var {description} = data.weather[0]
 
 var n = 
 document.querySelector("#name")
-n.innerText=Math.floor(feels_like-272)
+n.innerText=Math.round(feels_like-273.15)
 
 var could = 
 document.querySelector("#wether")
