@@ -183,7 +183,7 @@ function getwether() {
 var city = input.value.trim()
     
 if (city){
-var ulr = `https://api.openweathermap.org/data/2.5/weather?q=${input.value}&appid=5be1612ac27e2b38774427b3de07c2ea`
+var ulr = `https://api.openweathermap.org/data/2.5/weather?q=${city}&appid=5be1612ac27e2b38774427b3de07c2ea`
 
 var p = fetch (ulr)
 p.then(function(y){
