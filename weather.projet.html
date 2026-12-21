@@ -180,7 +180,7 @@ document.querySelector("#city")
 
 function getwether() {
 
-if (input.value){
+if (input.value.trim()){
 var ulr = `https://api.openweathermap.org/data/2.5/weather?q=${input.value}&appid=5be1612ac27e2b38774427b3de07c2ea`
 
 var p = fetch (ulr)
